@@ -26,7 +26,7 @@ thank:"شكرًا انك معايا يا عبودي شكرًا انك في حي�
 reasons:["حنيتك 💞","رجولتك 🥰","عضلاتكك 😙","ضحكتك ✨","كلامك 🥹","إحتوائك ☹️","بتحاول عشاني 🥹✨","مامتك وأختك 😂💞","رخامتكك 🥲","الريلزاتت 😙","كلامنا الجد 😋","كلامنا اللي مش جد 😋","عياطنا سوا 😭","هبلنا 🌚","عبطنا 🌚","تخلفنا 🌚","عشان انت عبودي 💞","عشان انا كرومتك 💞"],
 notes:["خليك دايمًا متفائل يعيوني وفكر دايمًا في نص الكوباية المليان ✨","متخليش حد يدايقك ابدًا يكوتي بوتي انت 🥹✨","ابعد عن النسوااااااننن 🤬🤬","حبني حبني كتييييررر 🌚💞💞💞"],
 questions:[{q:"إرتبطنا يوم كام في شهر 3؟ 🌚",a:["22","23","24"],correct:1},{q:"إيه أول كلمة قولتهالي لما قولتلك بحبك 😂",a:["وانا كمان يعيوني","أنا مروح","بتتكلمي بجد؟"],correct:1},{q:"بتحبني قد إيهه؟؟؟",a:["بحبك اويييييييييي","بحبك موتتتتتتتععع","الإتنين 😂💞"],correct:2}],
-nickname:"Abodyy",flower:"Lilies",memory:"اعترافي بحبي ليه وهو على القهوة مع صحابه 😂",catchphrase:"عملتي نصيبه 😂"
+nickname:"Abodyy",memory:"اعترافي بحبي ليه وهو على القهوة مع صحابه 😂",catchphrase:"عملتي نصيبه 😂"
 };
 let page=0,hearts=0,quiz=0;
 const pages=[
@@ -46,7 +46,6 @@ const pages=[
 ["رسالة سرية","secret"],
 ["اختبر ذاكرتك يا عبودي","quiz"],
 ["صيد القلوب","game"],
-["وردتك المفضلة","flower"],
 ["أمنية واطفي الشمعة","candle"],
 ["شكرًا يا عبودي","thank"],
 ["آخر مفاجأة","final"]
@@ -65,14 +64,13 @@ function render(){
  else if(k==="secret"){bodyIsHtml=true;body='<p>فيه مفاجأة مستخبية… بس لازم كلمة السر الأول 👀</p><input class="input" id="pass" placeholder="كلمة السر"><br><button class="primary" onclick="unlock()">افتح الكنز</button><p id="secretResult"></p>';}
  else if(k==="quiz"){bodyIsHtml=true;const q=G.questions[quiz];body='<div class="tile">'+esc(q.q)+'</div>'+q.a.map((a,i)=>'<button class="choice" onclick="answer('+i+')">'+esc(a)+'</button>').join("")+'<p id="quizResult"></p><p class="small">السؤال '+(quiz+1)+' من 3</p>'}
  else if(k==="game"){bodyIsHtml=true;body='<p>اجمع 10 قلوب عشان تكسب حضن افتراضي وكلمتين حلوين 🥹</p><div class="tile"><span id="score">0</span> / 10</div><button class="primary" onclick="catchHeart()">♡ دوس هنا عشان تجمع قلب ♡</button><p id="gameResult"></p>';}
- else if(k==="flower"){bodyIsHtml=true;body='<div style="font-size:76px">🤍🌸🤍</div>وردتك المفضلة: <b>Lilies</b><p class="small">زنابق رقيقة زي الهدية دي بالظبط.</p>';}
  else if(k==="candle")body="اطفي الشمعة 🎂";
  else if(k==="thank")body=G.thank;
  else if(k==="final"){bodyIsHtml=true;body='كل سنة وانت حبيبي يا عبودي 💞<br>المفاجأة خلصت، بس دعواتي ليك وحبي ليك مبيخلصوش.<br><div class="flowerline">✿ ♡ ✿ ♡ ✿</div><b>من كرومتك، كرمه ♡</b><p class="small">P.S. '+esc(G.catchphrase)+'</p>';}
  else body=pages[page][1];
  document.getElementById("card").innerHTML='<div class="eyebrow">'+String(page+1).padStart(2,"0")+' / 20</div><div class="decor">♡ ✿ ♡</div><h2 class="page-title">'+esc(t)+'</h2><div class="copy">'+(bodyIsHtml?body:esc(body))+'</div><div class="decor">❀ ✧ ❀</div>';
- document.getElementById("counter").textContent="صفحة "+(page+1)+" من 20";
- document.getElementById("prev").disabled=page===0;document.getElementById("next").disabled=page===19;
+ document.getElementById("counter").textContent="صفحة "+(page+1)+" من "+pages.length;
+ document.getElementById("prev").disabled=page===0;document.getElementById("next").disabled=page===pages.length-1;
 }
 function unlock(){document.getElementById("secretResult").textContent=document.getElementById("pass").value===G.secret?"لقيتهااا! كنزك هو إنك غالي أوي عندي يا عبودي 🥹💞":"مش هي دي يا مشاغب، جرّب تاني 😋"}
 function answer(i){const q=G.questions[quiz];const el=document.getElementById("quizResult");if(i===q.correct){el.textContent="شطووور! إجابة صح 😂💞";}else{el.textContent="لأ يا عبودي ركّز معايا 😂";}setTimeout(()=>{if(quiz<2){quiz++;render()}else{el.textContent="خلصت الاختبار! درجتك تستاهل 100/100 عشان انت عبودي 😭💞"}},1000)}
