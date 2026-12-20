@@ -1,49 +1,88 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Little Birthday Garden ♡</title>
+<title>حديقة عبودي الصغيرة ♡</title>
 <style>
-:root{--rose:#d98da2;--ink:#765765;--cream:#fffaf8;--pink:#f8e5eb;--sage:#dce9df}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fff 0,#fff7f8 45%,#f8e9ed 100%);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
-header{padding:22px 18px;text-align:center}header .flower{font-size:26px;color:var(--rose)}header h1{font-weight:normal;font-size:clamp(28px,6vw,48px);margin:8px 0}header p{font:13px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ad8291}
-main{max-width:760px;margin:12px auto 40px;padding:0 16px}.card{background:#ffffffd9;border:1px solid #f0d8e0;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 12px 40px #b77c8b18;text-align:center;min-height:330px}
-.eyebrow{font:11px Arial,sans-serif;letter-spacing:2px;color:#bd8497;text-transform:uppercase}.page-title{font-size:clamp(25px,5vw,38px);font-weight:normal;margin:15px 0;color:#98677b}.bodycopy{font-size:18px;line-height:1.8;white-space:pre-line}.decor{font-size:28px;letter-spacing:9px;margin:22px 0}
-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin:18px auto;flex-wrap:wrap}button{border:1px solid #e7c5d0;background:#fff;color:#956779;border-radius:30px;padding:11px 18px;font-size:14px;cursor:pointer}button.primary{background:#d994a9;color:white;border-color:#d994a9}button:disabled{opacity:.35;cursor:not-allowed}.dots{font:12px Arial,sans-serif;color:#ad8795}
-footer{text-align:center;padding:0 15px 35px;color:#b18a98;font-size:13px}
+:root{--rose:#d88da5;--deep:#96677c;--ink:#705565;--cream:#fffaf8;--pink:#f9e8ee;--sage:#e5eee5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#fff 0,#fff7f8 45%,#f5e5eb 100%);text-align:center}
+header{padding:24px 16px 8px}header .flowers{font-size:30px;color:var(--rose);letter-spacing:8px}h1{font-family:Georgia,serif;font-weight:normal;color:var(--deep);font-size:clamp(28px,7vw,44px);margin:8px 0}header p{color:#b08496;letter-spacing:2px;font-size:12px}
+main{max-width:780px;margin:18px auto 34px;padding:0 15px}.card{background:#ffffffdf;border:1px solid #efd5df;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 14px 42px #a66f8318;min-height:370px}.eyebrow{font-size:12px;color:#bc879a;letter-spacing:1px}.decor{font-size:25px;color:#d99aaf;margin:18px 0}.page-title{font-family:Georgia,serif;font-size:clamp(25px,5vw,36px);font-weight:normal;color:var(--deep);margin:12px 0 20px}.copy{font-size:17px;line-height:2;white-space:pre-line}.small{font-size:13px;color:#a78291;line-height:1.9}.nav{display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap;margin:18px auto}button,input{font:inherit}button{border:1px solid #e7c6d1;background:white;color:var(--deep);border-radius:30px;padding:11px 18px;cursor:pointer}button.primary{background:var(--rose);color:white;border-color:var(--rose)}button:disabled{opacity:.35;cursor:not-allowed}.counter{font-size:12px;color:#ad8795}.tile{background:#fff7fa;border:1px solid #f1dce4;border-radius:17px;padding:13px;margin:9px 0;line-height:1.8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;text-align:right}.input{border:1px solid #e6c8d3;border-radius:18px;padding:12px;background:white;color:var(--ink);width:min(100%,300px);margin:8px}.choice{display:block;width:100%;margin:8px auto;text-align:center}.flowerline{font-size:22px;color:#d69aae}footer{padding:0 15px 30px;color:#b18a98;font-size:12px}
 </style>
 </head>
 <body>
-<header><div class="flower">✿ ❀ ✿</div><h1>A Little Birthday Garden</h1><p>a tiny universe made just for you</p></header>
-<main><section class="card" aria-live="polite"><div class="eyebrow" id="count">01 / 20</div><div class="decor">♡ ✿ ♡</div><h2 class="page-title" id="title">The Entrance</h2><p class="bodycopy" id="copy">Somewhere between all the ordinary days, there is a little place made to celebrate you.
-
-Come in, birthday boy. This garden is yours. ♡</p><div class="decor">❀ ✧ ❀</div></section>
-<nav><button id="prev" disabled>← Previous</button><span class="dots" id="dots">Page 1 of 20</span><button class="primary" id="next">Next page →</button></nav></main>
-<footer>made with love, petals & a little bit of magic ♡</footer>
+<header><div class="flowers">✿ ❀ ♡ ❀ ✿</div><h1>حديقة عبودي الصغيرة</h1><p>A LITTLE GARDEN MADE WITH LOVE</p></header>
+<main><section class="card" id="card" aria-live="polite"></section><div class="nav"><button id="prev">السابق ←</button><span class="counter" id="counter"></span><button class="primary" id="next">الصفحة اللي بعدها ♡</button></div></main>
+<footer>اتعملت بحب وورد كتير مخصوص لعبودي ♡</footer>
 <script>
+const G={
+name:"عبدو",from:"كرمه",birthday:"21 ديسمبر 2026",together:"23 مارس 2026",secret:"2332026",
+letter:"✨21/12/2026✨\nعبودييييييييييي حياتي كلها 🥹💞 بحبك أوي أوي يحبيبي وأتمنى تسامحني على الكدبة البيضة يعني اني كنت بذاكر ءحم ءحم بس مش هينفع أقولك عشان دي مفاجأةةةةة عشان عيد ميلاد عبودييي ويييييييييي 🥹💞💞\nكنت فاكر طبعًا اني مش هعملك مفاجأة وكدس عشان يعني في بيننا مسافات؟ طز وألف طز فيهم 😋\nكل سنة وعبوديي حبيبي طيب وبخير ويارب دايمًا دايمًا سوا كل سنة وكل سنة وانا معاك وانت معايا ومبسوطين ومتهنيين سوا لحد آخر العمر لحد ما نموت سوا 🥹💞\nالكلام ده كله بجد من قلبي 🥹🥹\nانا بحبك اوي اوي يا عبودي بجد ومبسوطة أوي وانا بعملك الماسدچ يارب تعجبك بجد وتقرأها كلها 🥹 انا بجد مبسوطة اوي اوي انك في حياتي واني اخيرًا الحمدلله لقيت أحسن حد أعيش معاه عمري كله يشجعني واشجعه على كللل حاجه الدراسه الصلاة حتى تفاهاتنا وأحلامنا ونفضل طولل العمر سواا نتخطب ونعمل بيتنا سوا ونتجوززز وهتبقى هي دي بداية النهاية بقى لاننا مش هنسيب بعض بعدها أبدًا ابدًا\nانا بجد أسعد بنوتة في الدنيا اني عندي عوض زيك وبجد مرتاحه اوي اوي ف حياتي معاك ومتأكدة انها هتبقى جميلة اوي اوي اويي بإذن الله 🥹🩷\nيومًا ما هنبقى في بيتنا سوا بنحتفل بعيد ميلادك ال28 وهقعد اتنططلك بقى بس لا تقلق هعملك جو رومانسيي 😍😍\nوبعدها بقى نحتفل بميلادك ال38 مع ليليان وملوخية وبامية وبشاميل 😙😙\nوبعدهًا بكام سنة كدة نحتفل بال48 كانه اول عيد ميلاد عادي جدا وهنغني ونرقص سوا 🥹🥹\nوعلى ال58 بقى لما يبدأ شعرك بقى يبيض هتلاقيني جمبك شعري بيبيض زيك بس ببصلك نفس البصة اللي هبصهالك لما نتقابل اول مره 🥹💞\nوعلى ال68 بقىى لما تبقى عجوز كركوب هنبقى اتنين عواجيز كراكيب بنغني هابي بيرث داي سوا وبنطفي الشمعة مع احفادنا هيهي 🥰🥰\nوعلى ال78 بقىىىى هتبقى قاعد بعكازك وهتبص عليا تلاقيني ببتسمك وانا طقم سناني واقع اصلا وهنقعد نسمع اغاني قديمة سوا بقى توليت وعمر دياب وزمن الفن الجميل بقى وكده 😂🩷\nوبين كل عيد ميلاد والتاني عشرر اعياد ميلاد هنعيش فيهم برضو احلى ايام واحلى احتفالات ومفاجآت 🥹💞💞💞\nولحدددد المليونن سنه هفضل احتفل معاك غثب عنك عشان ادلعك بقى واتدلع عليك وحياة مليئة بالدلع والحب 🩷🩷\nيارب كل سنة وانت مبسوط ومرتاح معايا وكل سنة واحنا اقرب لبعض وبنحب بعض اكتر وكل سنة وانا معاك يعبوديي بحبكك اوييي 🥹💞💞💞",
+story:"على لعبة Free fire كنا بنسرق كيلات بعض 😂💞",
+first:"كنت فاكرة حسابه متهكر بس طلع مقلب 😭",
+wish:"اشوفه أحسن حد في الدنيا ويفضل دايمًا معايا",
+future:"نتقابل ونتخطب ونتجوز ونجيب احلى نونو ليليان وتلت قطط نسميهم ملوخية وبشاميل وبامية 😂💞",
+thank:"شكرًا انك معايا يا عبودي شكرًا انك في حياتي وشكرًا على حنيتك مهما شكرتك مش هعرف أوفي حقك 🥹💞💞💞💞",
+reasons:["حنيتك 💞","رجولتك 🥰","عضلاتكك 😙","ضحكتك ✨","كلامك 🥹","إحتوائك ☹️","بتحاول عشاني 🥹✨","مامتك وأختك 😂💞","رخامتكك 🥲","الريلزاتت 😙","كلامنا الجد 😋","كلامنا اللي مش جد 😋","عياطنا سوا 😭","هبلنا 🌚","عبطنا 🌚","تخلفنا 🌚","عشان انت عبودي 💞","عشان انا كرومتك 💞"],
+notes:["خليك دايمًا متفائل يعيوني وفكر دايمًا في نص الكوباية المليان ✨","متخليش حد يدايقك ابدًا يكوتي بوتي انت 🥹✨","ابعد عن النسوااااااننن 🤬🤬","حبني حبني كتييييررر 🌚💞💞💞"],
+questions:[{q:"إرتبطنا يوم كام في شهر 3؟ 🌚",a:["22","23","24"],correct:1},{q:"إيه أول كلمة قولتهالي لما قولتلك بحبك 😂",a:["وانا كمان يعيوني","أنا مروح","بتتكلمي بجد؟"],correct:1},{q:"بتحبني قد إيهه؟؟؟",a:["بحبك اويييييييييي","بحبك موتتتتتتتععع","الإتنين 😂💞"],correct:2}],
+nickname:"Abodyy",flower:"Lilies",memory:"اعترافي بحبي ليه وهو على القهوة مع صحابه 😂",catchphrase:"عملتي نصيبه 😂"
+};
+let page=0,hearts=0,quiz=0;
 const pages=[
-["The Entrance","Somewhere between all the ordinary days, there is a little place made to celebrate you.\n\nCome in, birthday boy. This garden is yours. ♡"],
-["Happy Birthday","Happy 18th birthday! I hope this new chapter brings you gentle days, brave dreams, unexpected joy, and countless reasons to smile."],
-["A Letter for You","Dear you,\n\nI wanted to make something that feels a little like a hug in website form. I hope every page reminds you how appreciated you are.\n\nWith love, always. ♡"],
-["18 Reasons","Eighteen little reasons to celebrate you. Add your own personal reasons here, one for every year of this new chapter."],
-["Our Countdown","A little reminder that the best moments are not only counted in days, but in memories we keep making."],
-["Our Universe","If the world were a sky, I would still find my favorite constellation in the little things that remind me of you."],
-["How Well Do You Know Me?","A tiny quiz is waiting here! You can turn this page into questions, choices, and funny answers about the two of you."],
-["Secret Treasure","You found a secret corner of the garden. Your treasure: a reminder that you make ordinary moments feel special. ♡"],
-["Our Story","Every story has its own pace. This one is made of little conversations, shared jokes, and moments worth keeping."],
-["Our First Conversation","Some beginnings are quiet, but they become important before we even notice. Add a favorite detail from your first conversation here."],
-["My Favorite Things About You","Your kindness, your humor, your way of being yourself. This page is for all the little things that make you you."],
-["My Birthday Wish","I wish you confidence for the hard days, peace for the busy ones, and happiness that finds you in the smallest moments."],
-["Our Future","There are so many little memories still waiting to happen. May the future be kind, full of laughter, and full of beautiful surprises."],
-["Open When You're Sad","Take a breath. You do not have to solve everything at once. I hope tomorrow feels lighter, and I hope you remember how much good you bring."],
-["Open When You Miss Me","Here is a little reminder that distance cannot erase a kind thought or a sweet memory. Sending you the warmest wishes. ♡"],
-["Open When You're Stressed","Pause for a moment. Drink some water, unclench your shoulders, and take things one step at a time. You can do this."],
-["Catch the Hearts","A little game idea: tap the hearts as they appear and see how many you can collect. More fun is coming soon! ♡"],
-["Make a Wish","Close your eyes, make a wish for this new year of life, and keep a little space in your heart for magic."],
-["A Thank You","Thank you for the laughs, the conversations, and all the small moments that became meaningful. You are appreciated."],
-["Final Surprise","The final page, but never the end of the good things I wish for you. Happy birthday, Abdo. May 18 be wonderful. ♡"]
+["البداية","أهلًا يا عبودي! 🥹💞
+دخلت مكان صغير معمول مخصوص عشان يحتفل بيك.
+كل وردة هنا وراها حكاية، وكل صفحة فيها حتة مني ليك.
+يلا ادخل يا birthday boy ♡"],
+["كل سنة وانت طيب","كل سنة وانت طيب يا عبوديي! 🎂💗
+النهارده بقيت 18 سنة، ويا رب تكون سنة مليانة راحة ونجاح وضحك وتحقيق لكل اللي نفسك فيه.
+دي أول صفحة من مفاجأتك!"],
+["جواب مخصوص ليك","letter"],
+["18 سبب بحبك عشانهم","reasons"],
+["حكايتنا الصغيرة","story"],
+["أول محادثة","first"],
+["ذكرى مميزة","memory"],
+["حاجات بحبها فيك","reasons"],
+["أمنية عيد ميلادك","wish"],
+["المستقبل اللي بنحلم بيه","future"],
+["افتح لما تكون مضايق","note0"],
+["افتح لما تفتقدني","note1"],
+["افتح لما تكون مضغوط","note2"],
+["رسالة سرية","secret"],
+["اختبر ذاكرتك يا عبودي","quiz"],
+["صيد القلوب","game"],
+["وردتك المفضلة","flower"],
+["أمنية واطفي الشمعة","candle"],
+["شكرًا يا عبودي","thank"],
+["آخر مفاجأة","final"]
 ];
-let current=0;const title=document.getElementById('title'),copy=document.getElementById('copy'),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next');
-function show(){title.textContent=pages[current][0];copy.textContent=pages[current][1];count.textContent=String(current+1).padStart(2,'0')+' / 20';dots.textContent='Page '+(current+1)+' of 20';prev.disabled=current===0;next.disabled=current===pages.length-1;next.textContent=current===pages.length-1?'The End ♡':'Next page →'}
-prev.addEventListener('click',()=>{if(current>0){current--;show()}});next.addEventListener('click',()=>{if(current<pages.length-1){current++;show()}});show();
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function render(){
+ const [t,k]=pages[page];let body="";
+ if(k==="letter")body=G.letter;
+ else if(k==="reasons")body='<div class="grid">'+G.reasons.map((x,i)=>'<div class="tile">'+(i+1)+'. '+esc(x)+'</div>').join("")+'</div>';
+ else if(k==="story")body=G.story+'<div class="flowerline">♡ ✿ ♡</div>';
+ else if(k==="first")body=G.first;
+ else if(k==="memory")body=G.memory+'<p class="small">والليلة دي عمرها ما هتتنسي 😂💞</p>';
+ else if(k==="wish")body=G.wish;
+ else if(k==="future")body=G.future;
+ else if(k.startsWith("note"))body='<button class="primary" onclick="this.nextElementSibling.hidden=false">افتح الرسالة ♡</button><p class="tile" hidden>'+esc(G.notes[Number(k.slice(-1))])+'</p>';
+ else if(k==="secret")body='<p>فيه مفاجأة مستخبية… بس لازم كلمة السر الأول 👀</p><input class="input" id="pass" placeholder="كلمة السر"><br><button class="primary" onclick="unlock()">افتح الكنز</button><p id="secretResult"></p>';
+ else if(k==="quiz"){const q=G.questions[quiz];body='<div class="tile">'+esc(q.q)+'</div>'+q.a.map((a,i)=>'<button class="choice" onclick="answer('+i+')">'+esc(a)+'</button>').join("")+'<p id="quizResult"></p><p class="small">السؤال '+(quiz+1)+' من 3</p>'}
+ else if(k==="game")body='<p>اجمع 10 قلوب عشان تكسب حضن افتراضي وكلمتين حلوين 🥹</p><div class="tile"><span id="score">0</span> / 10</div><button class="primary" onclick="catchHeart()">♡ دوس هنا عشان تجمع قلب ♡</button><p id="gameResult"></p>';
+ else if(k==="flower")body='<div style="font-size:76px">🤍🌸🤍</div>وردتك المفضلة: <b>Lilies</b><p class="small">زنابق رقيقة زي الهدية دي بالظبط.</p>';
+ else if(k==="candle")body='<div style="font-size:70px">🕯️🎂</div><p>اتمنى أمنية حلوة للسنة الجديدة، وبعدها دوس على الشمعة!</p><button class="primary" onclick="this.textContent='اتحققت يا رب! ✨💞';this.insertAdjacentHTML('afterend','<p>كل سنة وانت طيب يا عبودي 🥹</p>')">اطفي الشمعة</button>';
+ else if(k==="thank")body=G.thank;
+ else if(k==="final")body='كل سنة وانت حبيبي يا عبودي 💞<br>المفاجأة خلصت، بس دعواتي ليك وحبي ليك مبيخلصوش.<br><div class="flowerline">✿ ♡ ✿ ♡ ✿</div><b>من كرومتك، كرمه ♡</b><p class="small">P.S. '+esc(G.catchphrase)+'</p>';
+ else body=pages[page][1];
+ document.getElementById("card").innerHTML='<div class="eyebrow">'+String(page+1).padStart(2,"0")+' / 20</div><div class="decor">♡ ✿ ♡</div><h2 class="page-title">'+t+'</h2><div class="copy">'+(k==="reasons"||k==="quiz"||k==="game"||k==="secret"||k.startsWith("note")||k==="candle"?body:esc(body))+'</div><div class="decor">❀ ✧ ❀</div>';
+ document.getElementById("counter").textContent="صفحة "+(page+1)+" من 20";
+ document.getElementById("prev").disabled=page===0;document.getElementById("next").disabled=page===19;
+}
+function unlock(){document.getElementById("secretResult").textContent=document.getElementById("pass").value===G.secret?"لقيتهااا! كنزك هو إنك غالي أوي عندي يا عبودي 🥹💞":"مش هي دي يا مشاغب، جرّب تاني 😋"}
+function answer(i){const q=G.questions[quiz];const el=document.getElementById("quizResult");if(i===q.correct){el.textContent="شطووور! إجابة صح 😂💞";}else{el.textContent="لأ يا عبودي ركّز معايا 😂";}setTimeout(()=>{if(quiz<2){quiz++;render()}else{el.textContent="خلصت الاختبار! درجتك تستاهل 100/100 عشان انت عبودي 😭💞"}},1000)}
+function catchHeart(){hearts++;document.getElementById("score").textContent=hearts;if(hearts>=10)document.getElementById("gameResult").textContent="كسبتتت! خد كل القلوب دي ليك ♡♡♡"}
+document.getElementById("prev").onclick=()=>{if(page>0){page--;render()}};
+document.getElementById("next").onclick=()=>{if(page<19){page++;render()}};
+render();
 </script></body></html>
