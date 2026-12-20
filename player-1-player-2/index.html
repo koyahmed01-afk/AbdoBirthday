@@ -143,7 +143,7 @@ document.querySelectorAll('.char').forEach(card=>card.onclick=()=>{
 $('readyBtn').onclick=()=>{ready=true;$('readyBtn').disabled=true;$('waiting').classList.remove('hidden');send({type:'ready',char:myChar});maybeStart()};
 function maybeStart(){if(ready&&otherReady&&isHost){state=makeLevel(0);send({type:'start',state});startGame()}}
 function makeLevel(n){return {level:n,players:{Karoma:{x:90,y:390,vx:0,vy:0,on:false},Abdo:{x:150,y:390,vx:0,vy:0,on:false}},stars:[false,false,false],done:false};}
-function startGame(){game=true;$('lobby').classList.add('hidden');$('gamePanel').classList.remove('hidden');$('nextBtn').classList.add('hidden');render();if(isHost)requestAnimationFrame(loop)}
+function startGame(){game=true;$('lobby').classList.add('hidden');$('gamePanel').classList.remove('hidden');$('nextBtn').classList.add('hidden');render();requestAnimationFrame(loop)}
 function jump(which){const p=state.players[which==='other'?otherChar:myChar];if(p&&p.on){p.vy=-12;p.on=false}}
 function bindControl(btn,key){
  const down=e=>{e.preventDefault();input[key]=true},up=e=>{e.preventDefault();input[key]=false};
@@ -157,6 +157,7 @@ function movePlayer(p,inp){
  const floor=418;if(p.y>=floor){p.y=floor;p.vy=0;p.on=true}
 }
 function updateHost(){
+ if(input.jump&&!lastJump)jump('self');lastJump=input.jump;
  movePlayer(state.players[myChar],input);movePlayer(state.players[otherChar],otherInput);
  const p1=state.players[myChar],p2=state.players[otherChar];
  // Each player collects the nearest uncollected star.
@@ -165,7 +166,8 @@ function updateHost(){
  if(state.stars.every(Boolean)&&Math.abs(p1.x-p2.x)<105&&p1.x>760&&p2.x>760)state.done=true;
 }
 function loop(t){
- if(!game||!isHost)return;
+ if(!game)return;
+ if(!isHost){if(t-lastSend>40){send({type:'input',input});lastSend=t}requestAnimationFrame(loop);return;}
  updateHost();if(conn&&conn.open&&t-lastSend>45){send({type:'state',state});lastSend=t}
  render();if(state.done)$('nextBtn').classList.remove('hidden');requestAnimationFrame(loop);
 }
