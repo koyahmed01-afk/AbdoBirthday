@@ -76,24 +76,49 @@ let input={left:false,right:false,jump:false},otherInput={left:false,right:false
 const canvas=$('gameCanvas'),ctx=canvas.getContext('2d');
 function drawMascot(c,name,x,y,scale=1){
  c.save();c.translate(x,y);c.scale(scale,scale);
- const girl=name==='Karoma',skin='#ffe0c9',hair=girl?'#76506a':'#59475a',outfit=girl?'#f5a9ca':'#8fc7e2',accent=girl?'#d77da8':'#659fbd';
- c.fillStyle='#8c789044';c.beginPath();c.ellipse(0,43,24,5,0,0,Math.PI*2);c.fill();
- c.strokeStyle=skin;c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(-8,25);c.lineTo(-9,37);c.moveTo(8,25);c.lineTo(9,37);c.stroke();
- c.fillStyle=girl?'#e88db5':'#719fbd';c.beginPath();c.ellipse(-10,39,8,4,0,0,Math.PI*2);c.ellipse(10,39,8,4,0,0,Math.PI*2);c.fill();
- c.strokeStyle=skin;c.lineWidth=8;c.beginPath();c.moveTo(-17,-2);c.lineTo(-25,15);c.moveTo(17,-2);c.lineTo(25,15);c.stroke();
- if(girl){c.fillStyle=outfit;c.beginPath();c.moveTo(-14,-7);c.lineTo(14,-7);c.lineTo(23,27);c.lineTo(-23,27);c.closePath();c.fill();c.fillStyle='#fff0f6';c.fillRect(-19,7,38,4);c.fillStyle=accent;c.beginPath();c.arc(0,-3,4,0,Math.PI*2);c.fill();}
- else{c.fillStyle=outfit;c.beginPath();c.roundRect(-17,-8,34,24,8);c.fill();c.fillStyle=accent;c.fillRect(-17,11,34,15);c.fillStyle='#fff';c.fillRect(-3,-4,6,15);}
- c.fillStyle=skin;c.beginPath();c.ellipse(0,-22,25,27,0,0,Math.PI*2);c.fill();
- c.beginPath();c.arc(-24,-21,6,0,Math.PI*2);c.arc(24,-21,6,0,Math.PI*2);c.fill();
- c.fillStyle=hair;c.beginPath();c.arc(0,-31,25,Math.PI,Math.PI*2);c.lineTo(24,-19);
- if(girl){c.quadraticCurveTo(28,-5,21,7);c.lineTo(15,2);c.lineTo(15,-12);c.quadraticCurveTo(0,-22,-16,-12);c.lineTo(-17,9);c.quadraticCurveTo(-29,-1,-24,-20);c.closePath();}
- else{c.quadraticCurveTo(28,-25,18,-10);c.lineTo(13,-17);c.lineTo(7,-12);c.lineTo(1,-19);c.lineTo(-8,-13);c.lineTo(-15,-18);c.lineTo(-23,-12);c.lineTo(-25,-24);c.closePath();}
+ const girl=name==='Karoma',skin='#f7c9aa',hair='#211923',pink='#f3a4c6';
+ // soft shadow and tiny legs
+ c.fillStyle='#76627b33';c.beginPath();c.ellipse(0,45,25,6,0,0,Math.PI*2);c.fill();
+ // long hair behind Karoma's body
+ if(girl){c.fillStyle=hair;c.beginPath();c.moveTo(-20,-31);c.quadraticCurveTo(-31,-24,-29,3);c.lineTo(-25,32);c.quadraticCurveTo(-23,39,-17,33);c.lineTo(-13,-5);c.lineTo(14,-5);c.lineTo(19,34);c.quadraticCurveTo(27,41,29,29);c.lineTo(28,-20);c.quadraticCurveTo(22,-43,0,-43);c.closePath();c.fill();}
+ // arms
+ c.strokeStyle=skin;c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(-15,-5);c.lineTo(-23,13);c.moveTo(15,-5);c.lineTo(23,13);c.stroke();
+ // outfit and lower body
+ if(girl){
+  c.fillStyle=pink;c.beginPath();c.moveTo(-13,-10);c.quadraticCurveTo(0,-16,13,-10);c.lineTo(24,29);c.quadraticCurveTo(0,35,-24,29);c.closePath();c.fill();
+  c.fillStyle='#ffe6f0';c.fillRect(-18,10,36,3);
+  c.fillStyle=skin;c.fillRect(-7,29,5,9);c.fillRect(3,29,5,9);
+  c.fillStyle='#f7d8e7';c.beginPath();c.ellipse(-5,40,7,4,0,0,Math.PI*2);c.ellipse(7,40,7,4,0,0,Math.PI*2);c.fill();
+ }else{
+  // blue denim trousers and white sneakers
+  c.fillStyle='#397eb7';c.beginPath();c.roundRect(-15,10,30,23,5);c.fill();
+  c.fillStyle='#2d689e';c.fillRect(-1,14,2,18);
+  c.fillStyle=skin;c.fillRect(-9,29,6,10);c.fillRect(3,29,6,10);
+  c.fillStyle='#fff';c.beginPath();c.roundRect(-14,36,15,8,4);c.roundRect(1,36,15,8,4);c.fill();
+  c.strokeStyle='#d9e6ee';c.lineWidth=1.5;c.beginPath();c.moveTo(-10,39);c.lineTo(-3,39);c.moveTo(5,39);c.lineTo(12,39);c.stroke();
+  // white tee
+  c.fillStyle='#fff';c.beginPath();c.roundRect(-17,-12,34,27,8);c.fill();
+  c.fillStyle='#e8eef2';c.fillRect(-2,-7,4,16);
+ }
+ // neck and ears
+ c.fillStyle=skin;c.fillRect(-5,-17,10,11);
+ c.beginPath();c.arc(-22,-25,6,0,Math.PI*2);c.arc(22,-25,6,0,Math.PI*2);c.fill();
+ // face
+ c.fillStyle=skin;c.beginPath();c.ellipse(0,-28,22,25,0,0,Math.PI*2);c.fill();
+ // fringe / hairstyle
+ c.fillStyle=hair;c.beginPath();c.arc(0,-34,23,Math.PI,Math.PI*2);
+ if(girl){c.quadraticCurveTo(23,-36,18,-19);c.lineTo(12,-22);c.quadraticCurveTo(0,-30,-12,-21);c.lineTo(-19,-13);c.quadraticCurveTo(-27,-28,-19,-39);c.quadraticCurveTo(-10,-55,8,-49);c.quadraticCurveTo(24,-47,23,-31);c.closePath();}
+ else{c.quadraticCurveTo(24,-37,19,-22);c.lineTo(12,-27);c.lineTo(7,-21);c.lineTo(1,-29);c.lineTo(-7,-22);c.lineTo(-14,-28);c.lineTo(-21,-20);c.quadraticCurveTo(-26,-38,-15,-48);c.quadraticCurveTo(0,-58,15,-47);c.closePath();}
  c.fill();
- c.fillStyle='#f6a0ad';c.globalAlpha=.75;c.beginPath();c.ellipse(-15,-17,5,3,0,0,Math.PI*2);c.ellipse(15,-17,5,3,0,0,Math.PI*2);c.fill();c.globalAlpha=1;
- c.strokeStyle='#604858';c.lineWidth=2.7;c.lineCap='round';c.beginPath();c.moveTo(-12,-25);c.quadraticCurveTo(-8,-20,-4,-25);c.moveTo(4,-25);c.quadraticCurveTo(8,-20,12,-25);c.stroke();
- c.fillStyle='#75445b';c.beginPath();c.ellipse(0,-10,5,6.5,0,0,Math.PI*2);c.fill();c.fillStyle='#ff9eae';c.beginPath();c.ellipse(0,-6,3,2,0,0,Math.PI);c.fill();
- if(girl){c.fillStyle='#f08bb8';c.beginPath();c.ellipse(-14,-48,8,5,-.5,0,Math.PI*2);c.ellipse(-3,-49,8,5,.5,0,Math.PI*2);c.fill();c.fillStyle='#ffe4ef';c.beginPath();c.arc(-9,-48,2.5,0,Math.PI*2);c.fill();}
- else{c.fillStyle='#6a5266';c.beginPath();c.moveTo(-7,-49);c.quadraticCurveTo(0,-59,5,-48);c.quadraticCurveTo(12,-55,14,-44);c.lineTo(4,-43);c.closePath();c.fill();}
+ // rosy cheeks
+ c.fillStyle='#ee8e9e';c.globalAlpha=.65;c.beginPath();c.ellipse(-13,-22,5,3.2,0,0,Math.PI*2);c.ellipse(13,-22,5,3.2,0,0,Math.PI*2);c.fill();c.globalAlpha=1;
+ // closed smiling eyes
+ c.strokeStyle='#513b45';c.lineWidth=2.5;c.lineCap='round';c.beginPath();c.moveTo(-11,-30);c.quadraticCurveTo(-7,-25,-3,-30);c.moveTo(3,-30);c.quadraticCurveTo(7,-25,11,-30);c.stroke();
+ // tiny open happy smile
+ c.fillStyle='#8d4054';c.beginPath();c.ellipse(0,-15,4.5,5.5,0,0,Math.PI*2);c.fill();
+ c.fillStyle='#fff0f1';c.beginPath();c.ellipse(0,-18,2.8,1.5,0,0,Math.PI*2);c.fill();
+ // little hair bow for Karoma
+ if(girl){c.fillStyle='#f28db9';c.beginPath();c.ellipse(-14,-48,8,5,-.5,0,Math.PI*2);c.ellipse(-3,-49,8,5,.5,0,Math.PI*2);c.fill();c.fillStyle='#ffe8f2';c.beginPath();c.arc(-9,-48,2.3,0,Math.PI*2);c.fill();}
  c.restore();
 }
 function preview(){drawMascot(ctx,'Karoma',45,62,1);drawMascot(ctx,'Abdo',85,62,1)}
