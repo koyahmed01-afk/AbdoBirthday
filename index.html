@@ -30,13 +30,8 @@ nickname:"Abodyy",flower:"Lilies",memory:"اعترافي بحبي ليه وهو 
 };
 let page=0,hearts=0,quiz=0;
 const pages=[
-["البداية","أهلًا يا عبودي! 🥹💞
-دخلت مكان صغير معمول مخصوص عشان يحتفل بيك.
-كل وردة هنا وراها حكاية، وكل صفحة فيها حتة مني ليك.
-يلا ادخل يا birthday boy ♡"],
-["كل سنة وانت طيب","كل سنة وانت طيب يا عبوديي! 🎂💗
-النهارده بقيت 18 سنة، ويا رب تكون سنة مليانة راحة ونجاح وضحك وتحقيق لكل اللي نفسك فيه.
-دي أول صفحة من مفاجأتك!"],
+["البداية","أهلًا يا عبودي! 🥹💞\nدخلت مكان صغير معمول مخصوص عشان يحتفل بيك.\nكل وردة هنا وراها حكاية، وكل صفحة فيها حتة مني ليك.\nيلا ادخل يا birthday boy ♡"],
+["كل سنة وانت طيب","كل سنة وانت طيب يا عبوديي! 🎂💗\nالنهارده بقيت 18 سنة، ويا رب تكون سنة مليانة راحة ونجاح وضحك وتحقيق لكل اللي نفسك فيه.\nدي أول صفحة من مفاجأتك!"],
 ["جواب مخصوص ليك","letter"],
 ["18 سبب بحبك عشانهم","reasons"],
 ["حكايتنا الصغيرة","story"],
@@ -71,7 +66,7 @@ function render(){
  else if(k==="quiz"){const q=G.questions[quiz];body='<div class="tile">'+esc(q.q)+'</div>'+q.a.map((a,i)=>'<button class="choice" onclick="answer('+i+')">'+esc(a)+'</button>').join("")+'<p id="quizResult"></p><p class="small">السؤال '+(quiz+1)+' من 3</p>'}
  else if(k==="game")body='<p>اجمع 10 قلوب عشان تكسب حضن افتراضي وكلمتين حلوين 🥹</p><div class="tile"><span id="score">0</span> / 10</div><button class="primary" onclick="catchHeart()">♡ دوس هنا عشان تجمع قلب ♡</button><p id="gameResult"></p>';
  else if(k==="flower")body='<div style="font-size:76px">🤍🌸🤍</div>وردتك المفضلة: <b>Lilies</b><p class="small">زنابق رقيقة زي الهدية دي بالظبط.</p>';
- else if(k==="candle")body='<div style="font-size:70px">🕯️🎂</div><p>اتمنى أمنية حلوة للسنة الجديدة، وبعدها دوس على الشمعة!</p><button class="primary" onclick="this.textContent='اتحققت يا رب! ✨💞';this.insertAdjacentHTML('afterend','<p>كل سنة وانت طيب يا عبودي 🥹</p>')">اطفي الشمعة</button>';
+ else if(k==="candle")body="اطفي الشمعة 🎂";
  else if(k==="thank")body=G.thank;
  else if(k==="final")body='كل سنة وانت حبيبي يا عبودي 💞<br>المفاجأة خلصت، بس دعواتي ليك وحبي ليك مبيخلصوش.<br><div class="flowerline">✿ ♡ ✿ ♡ ✿</div><b>من كرومتك، كرمه ♡</b><p class="small">P.S. '+esc(G.catchphrase)+'</p>';
  else body=pages[page][1];
