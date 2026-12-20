@@ -16,6 +16,9 @@ input{width:100%;padding:13px;border:2px solid #ead5e4;border-radius:14px;backgr
 #gamePanel{padding:10px}#gameCanvas{display:block;width:100%;border-radius:18px;background:#dff3f2;image-rendering:auto;touch-action:none}
 .hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 6px;font-weight:800}.controls{display:flex;justify-content:space-between;gap:15px;padding:12px 6px;direction:ltr}.controlGroup{display:flex;gap:10px}.controls button{width:65px;height:58px;font-size:22px;touch-action:none;user-select:none}.tiny{font-size:12px}.levelDots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.dot{width:27px;height:27px;border-radius:50%;background:#eee2f0;display:grid;place-items:center;font-size:11px}.dot.done{background:#bfe9d7}.dot.current{outline:3px solid #d88eaf}.note{background:#fff5fa;border-radius:14px;padding:12px;margin-top:10px}
 @media(max-width:560px){.wrap{padding:10px}.panel{padding:14px}.characters{gap:8px}.char{padding:7px}.controls button{width:58px;height:54px}}
+@media(orientation:landscape) and (max-height:560px){body.playing .wrap{max-width:none;padding:4px}body.playing .brand,body.playing footer{display:none}body.playing #gamePanel{margin:0;padding:5px;border-radius:10px}body.playing .hud{padding:2px 6px;font-size:13px}body.playing #gameCanvas{height:calc(100dvh - 150px);max-height:calc(100dvh - 150px);width:100%;object-fit:contain}body.playing .note{padding:5px;margin-top:4px;font-size:12px}body.playing .controls{padding:4px;gap:6px}body.playing .controls button{height:42px;width:52px;padding:4px}body.playing .levelDots{display:none}}
+#rotateHint{display:none;text-align:center;padding:8px;color:#8a6789;font-weight:700}@media(orientation:portrait) and (max-width:900px){body.playing #rotateHint{display:block}}
+body.playing #gamePanel:fullscreen{width:100vw;height:100dvh;overflow:auto;background:linear-gradient(145deg,#fff4f5,#f5efff 55%,#eef9ff)}
 </style>
 </head>
 <body>
@@ -39,7 +42,7 @@ input{width:100%;padding:13px;border:2px solid #ead5e4;border-radius:14px;backgr
 <div id="waiting" class="note hidden">مستنيين اللاعب التاني يختار شخصيته ويكون جاهز… 🌷</div>
 </section>
 <section id="gamePanel" class="panel hidden">
-<div class="hud"><span id="levelName">Level 1</span><span id="playersLabel">Karoma + Abdo</span><span id="starLabel">⭐ 0 / 3</span></div>
+<div id="rotateHint">📱 لفّي الموبايل بالعرض عشان تلعبوا براحة 💗</div><div class="hud"><span id="levelName">Level 1</span><span id="playersLabel">Karoma + Abdo</span><span id="starLabel">⭐ 0 / 3</span></div>
 <canvas id="gameCanvas" width="900" height="500"></canvas>
 <div class="note" id="mission">اجمعوا النجوم وافتحوا البوابة. لازم توصلوا لبعض!</div>
 <div class="controls">
@@ -154,7 +157,7 @@ document.querySelectorAll('.char').forEach(card=>card.onclick=()=>{
 $('readyBtn').onclick=()=>{ready=true;$('readyBtn').disabled=true;if(soloMode){otherReady=true;maybeStart()}else{$('waiting').classList.remove('hidden');send({type:'ready',char:myChar});maybeStart()}};
 function maybeStart(){if(ready&&otherReady&&isHost){state=makeLevel(0);if(!soloMode)send({type:'start',state});startGame()}}
 function makeLevel(n){return {level:n,players:{Karoma:{x:90,y:390,vx:0,vy:0,on:false},Abdo:{x:150,y:390,vx:0,vy:0,on:false}},stars:[false,false,false],done:false};}
-function startGame(){game=true;$('lobby').classList.add('hidden');$('gamePanel').classList.remove('hidden');$('nextBtn').classList.add('hidden');render();requestAnimationFrame(loop)}
+async function startGame(){game=true;document.body.classList.add("playing");$('lobby').classList.add('hidden');$('gamePanel').classList.remove('hidden');$('nextBtn').classList.add('hidden');try{if($("gamePanel").requestFullscreen)await $("gamePanel").requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock("landscape");}catch(e){/* بعض المتصفحات لا تسمح بقفل الاتجاه؛ يمكن تدوير الهاتف يدويًا */}render();requestAnimationFrame(loop)}
 function jump(which){const p=state.players[which==='other'?otherChar:myChar];if(p&&p.on){p.vy=-12;p.on=false}}
 function bindControl(btn,key){
  const down=e=>{e.preventDefault();input[key]=true},up=e=>{e.preventDefault();input[key]=false};
