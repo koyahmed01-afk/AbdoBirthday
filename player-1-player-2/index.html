@@ -11,9 +11,9 @@ button,input{font:inherit}button{border:0;border-radius:16px;padding:12px 18px;b
 .panel{background:#ffffffc9;border:2px solid #fff;border-radius:25px;padding:20px;box-shadow:0 12px 35px #a88eae22;margin:14px 0}
 h2{margin:0 0 12px;color:#9c668d}.muted{color:#927f95;font-size:14px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
 input{width:100%;padding:13px;border:2px solid #ead5e4;border-radius:14px;background:#fff;color:#59465b;direction:ltr;text-align:center;letter-spacing:2px}
-.characters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.char{background:#fff;border:3px solid transparent;border-radius:22px;padding:12px;text-align:center;cursor:pointer;transition:.15s}.char.selected{border-color:#d98caf;background:#fff5fa;transform:translateY(-3px)}.char.taken{opacity:.45;cursor:not-allowed}.char canvas{width:100%;max-width:150px;height:135px;image-rendering:pixelated}.char strong{display:block;font-size:19px}.char small{color:#927f95}
+.characters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.char{background:#fff;border:3px solid transparent;border-radius:22px;padding:12px;text-align:center;cursor:pointer;transition:.15s}.char.selected{border-color:#d98caf;background:#fff5fa;transform:translateY(-3px)}.char.taken{opacity:.45;cursor:not-allowed}.char canvas{width:100%;max-width:150px;height:135px;image-rendering:auto}.char strong{display:block;font-size:19px}.char small{color:#927f95}
 .status{padding:10px 14px;border-radius:14px;background:#f8eff8;margin-top:10px}.hidden{display:none!important}
-#gamePanel{padding:10px}#gameCanvas{display:block;width:100%;border-radius:18px;background:#dff3f2;image-rendering:pixelated;touch-action:none}
+#gamePanel{padding:10px}#gameCanvas{display:block;width:100%;border-radius:18px;background:#dff3f2;image-rendering:auto;touch-action:none}
 .hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 6px;font-weight:800}.controls{display:flex;justify-content:space-between;gap:15px;padding:12px 6px;direction:ltr}.controlGroup{display:flex;gap:10px}.controls button{width:65px;height:58px;font-size:22px;touch-action:none;user-select:none}.tiny{font-size:12px}.levelDots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.dot{width:27px;height:27px;border-radius:50%;background:#eee2f0;display:grid;place-items:center;font-size:11px}.dot.done{background:#bfe9d7}.dot.current{outline:3px solid #d88eaf}.note{background:#fff5fa;border-radius:14px;padding:12px;margin-top:10px}
 @media(max-width:560px){.wrap{padding:10px}.panel{padding:14px}.characters{gap:8px}.char{padding:7px}.controls button{width:58px;height:54px}}
 </style>
@@ -76,53 +76,66 @@ let input={left:false,right:false,jump:false},otherInput={left:false,right:false
 const canvas=$('gameCanvas'),ctx=canvas.getContext('2d');
 function drawMascot(c,name,x,y,scale=1){
  c.save();c.translate(x,y);c.scale(scale,scale);
- const girl=name==='Karoma',skin='#f7c9aa',hair='#211923',pink='#f3a4c6';
- // soft shadow and tiny legs
- c.fillStyle='#76627b33';c.beginPath();c.ellipse(0,45,25,6,0,0,Math.PI*2);c.fill();
- // long hair behind Karoma's body
- if(girl){c.fillStyle=hair;c.beginPath();c.moveTo(-20,-31);c.quadraticCurveTo(-31,-24,-29,3);c.lineTo(-25,32);c.quadraticCurveTo(-23,39,-17,33);c.lineTo(-13,-5);c.lineTo(14,-5);c.lineTo(19,34);c.quadraticCurveTo(27,41,29,29);c.lineTo(28,-20);c.quadraticCurveTo(22,-43,0,-43);c.closePath();c.fill();}
- // arms
- c.strokeStyle=skin;c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(-15,-5);c.lineTo(-23,13);c.moveTo(15,-5);c.lineTo(23,13);c.stroke();
- // outfit and lower body
+ const girl=name==='Karoma',skin='#f8d2b8',hair='#211a25',pink='#f39bc2';
+ // soft ground shadow
+ c.fillStyle='#62516b26';c.beginPath();c.ellipse(0,3,26,5,0,0,Math.PI*2);c.fill();
+ // long flowing hair behind Karoma
  if(girl){
-  c.fillStyle=pink;c.beginPath();c.moveTo(-13,-10);c.quadraticCurveTo(0,-16,13,-10);c.lineTo(24,29);c.quadraticCurveTo(0,35,-24,29);c.closePath();c.fill();
-  c.fillStyle='#ffe6f0';c.fillRect(-18,10,36,3);
-  c.fillStyle=skin;c.fillRect(-7,29,5,9);c.fillRect(3,29,5,9);
-  c.fillStyle='#f7d8e7';c.beginPath();c.ellipse(-5,40,7,4,0,0,Math.PI*2);c.ellipse(7,40,7,4,0,0,Math.PI*2);c.fill();
- }else{
-  // blue denim trousers and white sneakers
-  c.fillStyle='#397eb7';c.beginPath();c.roundRect(-15,10,30,23,5);c.fill();
-  c.fillStyle='#2d689e';c.fillRect(-1,14,2,18);
-  c.fillStyle=skin;c.fillRect(-9,29,6,10);c.fillRect(3,29,6,10);
-  c.fillStyle='#fff';c.beginPath();c.roundRect(-14,36,15,8,4);c.roundRect(1,36,15,8,4);c.fill();
-  c.strokeStyle='#d9e6ee';c.lineWidth=1.5;c.beginPath();c.moveTo(-10,39);c.lineTo(-3,39);c.moveTo(5,39);c.lineTo(12,39);c.stroke();
-  // white tee
-  c.fillStyle='#fff';c.beginPath();c.roundRect(-17,-12,34,27,8);c.fill();
-  c.fillStyle='#e8eef2';c.fillRect(-2,-7,4,16);
+  c.fillStyle=hair;c.beginPath();c.moveTo(-19,-91);c.bezierCurveTo(-35,-85,-34,-62,-30,-42);c.lineTo(-31,-8);c.quadraticCurveTo(-30,0,-22,-5);c.lineTo(-17,-42);c.lineTo(17,-42);c.lineTo(22,-4);c.quadraticCurveTo(31,1,32,-11);c.lineTo(30,-63);c.bezierCurveTo(29,-88,12,-98,-4,-96);c.closePath();c.fill();
+  // hair shine
+  c.strokeStyle='#594052';c.lineWidth=2;c.beginPath();c.moveTo(-25,-77);c.quadraticCurveTo(-29,-47,-25,-18);c.moveTo(25,-75);c.quadraticCurveTo(29,-47,27,-19);c.stroke();
  }
- // neck and ears
- c.fillStyle=skin;c.fillRect(-5,-17,10,11);
- c.beginPath();c.arc(-22,-25,6,0,Math.PI*2);c.arc(22,-25,6,0,Math.PI*2);c.fill();
- // face
- c.fillStyle=skin;c.beginPath();c.ellipse(0,-28,22,25,0,0,Math.PI*2);c.fill();
- // fringe / hairstyle
- c.fillStyle=hair;c.beginPath();c.arc(0,-34,23,Math.PI,Math.PI*2);
- if(girl){c.quadraticCurveTo(23,-36,18,-19);c.lineTo(12,-22);c.quadraticCurveTo(0,-30,-12,-21);c.lineTo(-19,-13);c.quadraticCurveTo(-27,-28,-19,-39);c.quadraticCurveTo(-10,-55,8,-49);c.quadraticCurveTo(24,-47,23,-31);c.closePath();}
- else{c.quadraticCurveTo(24,-37,19,-22);c.lineTo(12,-27);c.lineTo(7,-21);c.lineTo(1,-29);c.lineTo(-7,-22);c.lineTo(-14,-28);c.lineTo(-21,-20);c.quadraticCurveTo(-26,-38,-15,-48);c.quadraticCurveTo(0,-58,15,-47);c.closePath();}
- c.fill();
- // rosy cheeks
- c.fillStyle='#ee8e9e';c.globalAlpha=.65;c.beginPath();c.ellipse(-13,-22,5,3.2,0,0,Math.PI*2);c.ellipse(13,-22,5,3.2,0,0,Math.PI*2);c.fill();c.globalAlpha=1;
- // closed smiling eyes
- c.strokeStyle='#513b45';c.lineWidth=2.5;c.lineCap='round';c.beginPath();c.moveTo(-11,-30);c.quadraticCurveTo(-7,-25,-3,-30);c.moveTo(3,-30);c.quadraticCurveTo(7,-25,11,-30);c.stroke();
- // tiny open happy smile
- c.fillStyle='#8d4054';c.beginPath();c.ellipse(0,-15,4.5,5.5,0,0,Math.PI*2);c.fill();
- c.fillStyle='#fff0f1';c.beginPath();c.ellipse(0,-18,2.8,1.5,0,0,Math.PI*2);c.fill();
- // little hair bow for Karoma
- if(girl){c.fillStyle='#f28db9';c.beginPath();c.ellipse(-14,-48,8,5,-.5,0,Math.PI*2);c.ellipse(-3,-49,8,5,.5,0,Math.PI*2);c.fill();c.fillStyle='#ffe8f2';c.beginPath();c.arc(-9,-48,2.3,0,Math.PI*2);c.fill();}
+ // arms and tiny hands
+ c.strokeStyle=skin;c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(-14,-48);c.quadraticCurveTo(-23,-38,-24,-27);c.moveTo(14,-48);c.quadraticCurveTo(23,-38,24,-27);c.stroke();
+ c.fillStyle=skin;c.beginPath();c.arc(-24,-25,4.5,0,Math.PI*2);c.arc(24,-25,4.5,0,Math.PI*2);c.fill();
+ // body / clothes
+ if(girl){
+  c.fillStyle=pink;c.beginPath();c.moveTo(-13,-53);c.quadraticCurveTo(0,-59,13,-53);c.lineTo(24,-14);c.quadraticCurveTo(0,-8,-24,-14);c.closePath();c.fill();
+  c.fillStyle='#ffd5e6';c.beginPath();c.moveTo(-13,-51);c.lineTo(0,-43);c.lineTo(13,-51);c.lineTo(17,-44);c.lineTo(0,-34);c.lineTo(-17,-44);c.closePath();c.fill();
+  c.fillStyle='#fff0f6';c.fillRect(-17,-23,34,3);
+  c.fillStyle=skin;c.fillRect(-7,-14,5,9);c.fillRect(3,-14,5,9);
+  c.fillStyle='#f7dce9';c.beginPath();c.ellipse(-5,-3,8,4.5,0,0,Math.PI*2);c.ellipse(8,-3,8,4.5,0,0,Math.PI*2);c.fill();
+ }else{
+  // white shirt with collar
+  c.fillStyle='#fff';c.beginPath();c.roundRect(-17,-56,34,31,8);c.fill();
+  c.fillStyle='#e8edf2';c.beginPath();c.moveTo(-8,-55);c.lineTo(0,-46);c.lineTo(8,-55);c.lineTo(3,-40);c.lineTo(-3,-40);c.closePath();c.fill();
+  c.strokeStyle='#dce5ec';c.lineWidth=1.2;c.beginPath();c.moveTo(0,-39);c.lineTo(0,-27);c.stroke();
+  // blue denim jeans
+  c.fillStyle='#397fbd';c.beginPath();c.roundRect(-15,-28,30,18,4);c.fill();
+  c.fillStyle='#2b659d';c.fillRect(-1,-26,2,15);
+  c.strokeStyle='#8fc1e2';c.lineWidth=1;c.beginPath();c.moveTo(-11,-24);c.lineTo(-11,-14);c.moveTo(11,-24);c.lineTo(11,-14);c.stroke();
+  c.fillStyle=skin;c.fillRect(-9,-12,6,10);c.fillRect(3,-12,6,10);
+  c.fillStyle='#fff';c.beginPath();c.roundRect(-15,-4,16,8,4);c.roundRect(0,-4,16,8,4);c.fill();
+  c.strokeStyle='#dce8ef';c.lineWidth=1.2;c.beginPath();c.moveTo(-11,0);c.lineTo(-4,0);c.moveTo(5,0);c.lineTo(12,0);c.stroke();
+ }
+ // neck, ears and large anime face
+ c.fillStyle=skin;c.fillRect(-5,-65,10,13);
+ c.beginPath();c.ellipse(-24,-77,6,9,-.15,0,Math.PI*2);c.ellipse(24,-77,6,9,.15,0,Math.PI*2);c.fill();
+ c.fillStyle='#eaa99a';c.beginPath();c.ellipse(-24,-77,2.4,4,0,0,Math.PI*2);c.ellipse(24,-77,2.4,4,0,0,Math.PI*2);c.fill();
+ c.fillStyle=skin;c.beginPath();c.ellipse(0,-79,24,29,0,0,Math.PI*2);c.fill();
+ // anime hair cap and shaped bangs
+ c.fillStyle=hair;c.beginPath();c.moveTo(-24,-82);c.bezierCurveTo(-29,-105,-11,-113,5,-108);c.bezierCurveTo(23,-106,29,-92,23,-75);c.lineTo(18,-69);c.lineTo(13,-81);c.lineTo(7,-73);c.lineTo(1,-83);c.lineTo(-7,-73);c.lineTo(-13,-82);c.lineTo(-20,-70);c.closePath();c.fill();
+ if(girl){
+  c.fillStyle=hair;c.beginPath();c.moveTo(-20,-89);c.quadraticCurveTo(-9,-105,5,-101);c.quadraticCurveTo(20,-99,22,-86);c.lineTo(17,-81);c.quadraticCurveTo(2,-91,-13,-81);c.closePath();c.fill();
+  // pink bow on the side
+  c.fillStyle='#f18bb8';c.beginPath();c.moveTo(-18,-103);c.quadraticCurveTo(-35,-116,-32,-99);c.quadraticCurveTo(-27,-91,-18,-97);c.quadraticCurveTo(-8,-91,-5,-100);c.quadraticCurveTo(-4,-117,-18,-103);c.fill();
+  c.fillStyle='#ffdce9';c.beginPath();c.arc(-18,-101,3,0,Math.PI*2);c.fill();
+ }else{
+  c.fillStyle=hair;c.beginPath();c.moveTo(-18,-91);c.quadraticCurveTo(-10,-111,4,-105);c.lineTo(12,-109);c.quadraticCurveTo(27,-99,20,-85);c.lineTo(13,-88);c.lineTo(8,-82);c.lineTo(1,-90);c.lineTo(-7,-82);c.closePath();c.fill();
+ }
+ // soft blush and tiny freckles
+ c.fillStyle='#f18eaa';c.globalAlpha=.55;c.beginPath();c.ellipse(-14,-72,6,3.5,0,0,Math.PI*2);c.ellipse(14,-72,6,3.5,0,0,Math.PI*2);c.fill();c.globalAlpha=1;
+ c.fillStyle='#d98596';c.globalAlpha=.7;c.beginPath();c.arc(-17,-72,1,0,Math.PI*2);c.arc(-12,-71,1,0,Math.PI*2);c.arc(12,-71,1,0,Math.PI*2);c.arc(17,-72,1,0,Math.PI*2);c.fill();c.globalAlpha=1;
+ // closed crescent eyes, with lashes
+ c.strokeStyle='#49343f';c.lineWidth=2.4;c.lineCap='round';c.beginPath();c.moveTo(-15,-81);c.quadraticCurveTo(-10,-74,-4,-81);c.moveTo(4,-81);c.quadraticCurveTo(10,-74,15,-81);c.stroke();
+ c.lineWidth=1.4;c.beginPath();c.moveTo(-14,-81);c.lineTo(-17,-84);c.moveTo(14,-81);c.lineTo(17,-84);c.stroke();
+ // happy open smile
+ c.fillStyle='#9c4b60';c.beginPath();c.ellipse(0,-61,5,6,0,0,Math.PI*2);c.fill();
+ c.fillStyle='#fff0f2';c.beginPath();c.ellipse(0,-64,3.1,1.7,0,0,Math.PI*2);c.fill();
  c.restore();
 }
 function preview(){drawMascot(ctx,'Karoma',45,62,1);drawMascot(ctx,'Abdo',85,62,1)}
-function drawPreview(id,name){let c=$(id).getContext('2d');c.clearRect(0,0,120,120);drawMascot(c,name,60,58,1.22)}
+function drawPreview(id,name){let c=$(id).getContext('2d');c.clearRect(0,0,120,120);drawMascot(c,name,60,105,.78)}
 drawPreview('karomaPreview','Karoma');drawPreview('abdoPreview','Abdo');
 function status(s){$('roomStatus').textContent=s}
 function showPick(){ $('pickArea').classList.remove('hidden');updateCards(); }
