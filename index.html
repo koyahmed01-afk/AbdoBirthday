@@ -61,11 +61,11 @@ function render(){
  else if(k==="memory"){bodyIsHtml=true;body=esc(G.memory)+'<p class="small">والليلة دي عمرها ما هتتنساش 😂💞</p>';}
  else if(k==="wish")body=G.wish;
  else if(k==="future")body=G.future;
- else if(k.startsWith("note")){bodyIsHtml=true;body='<button class="primary" onclick="this.nextElementSibling.hidden=false">افتح الرسالة ♡</button><p class="tile" hidden>'+esc(G.notes[Number(k.slice(-1))])+'</p>';
+ else if(k.startsWith("note")){bodyIsHtml=true;body='<button class="primary" onclick="this.nextElementSibling.hidden=false">افتح الرسالة ♡</button><p class="tile" hidden>'+esc(G.notes[Number(k.slice(-1))])+'</p>';}
  else if(k==="secret"){bodyIsHtml=true;body='<p>فيه مفاجأة مستخبية… بس لازم كلمة السر الأول 👀</p><input class="input" id="pass" placeholder="كلمة السر"><br><button class="primary" onclick="unlock()">افتح الكنز</button><p id="secretResult"></p>';}
  else if(k==="quiz"){bodyIsHtml=true;const q=G.questions[quiz];body='<div class="tile">'+esc(q.q)+'</div>'+q.a.map((a,i)=>'<button class="choice" onclick="answer('+i+')">'+esc(a)+'</button>').join("")+'<p id="quizResult"></p><p class="small">السؤال '+(quiz+1)+' من 3</p>'}
  else if(k==="game"){bodyIsHtml=true;body='<p>اجمع 10 قلوب عشان تكسب حضن افتراضي وكلمتين حلوين 🥹</p><div class="tile"><span id="score">0</span> / 10</div><button class="primary" onclick="catchHeart()">♡ دوس هنا عشان تجمع قلب ♡</button><p id="gameResult"></p>';}
- else if(k==="flower"){bodyIsHtml=true;body=body='<div style="font-size:76px">🤍🌸🤍</div>وردتك المفضلة: <b>Lilies</b><p class="small">زنابق رقيقة زي الهدية دي بالظبط.</p>';}
+ else if(k==="flower"){bodyIsHtml=true;body='<div style="font-size:76px">🤍🌸🤍</div>وردتك المفضلة: <b>Lilies</b><p class="small">زنابق رقيقة زي الهدية دي بالظبط.</p>';}
  else if(k==="candle")body="اطفي الشمعة 🎂";
  else if(k==="thank")body=G.thank;
  else if(k==="final"){bodyIsHtml=true;body='كل سنة وانت حبيبي يا عبودي 💞<br>المفاجأة خلصت، بس دعواتي ليك وحبي ليك مبيخلصوش.<br><div class="flowerline">✿ ♡ ✿ ♡ ✿</div><b>من كرومتك، كرمه ♡</b><p class="small">P.S. '+esc(G.catchphrase)+'</p>';}
