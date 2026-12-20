@@ -76,55 +76,59 @@ let input={left:false,right:false,jump:false},otherInput={left:false,right:false
 const canvas=$('gameCanvas'),ctx=canvas.getContext('2d');
 function drawMascot(c,name,x,y,scale=1){
  c.save();c.translate(x,y);c.scale(scale,scale);
- const girl=name==='Karoma',skin='#ffe0cf',hair='#211b27';
- // tiny soft shadow
- c.fillStyle='#8b718022';c.beginPath();c.ellipse(0,1,23,4,0,0,Math.PI*2);c.fill();
- // girl's long hair behind her
- if(girl){
-  c.fillStyle=hair;
-  c.beginPath();c.moveTo(-19,-82);c.quadraticCurveTo(-30,-88,-28,-61);c.lineTo(-26,-20);c.quadraticCurveTo(-24,-11,-17,-19);c.lineTo(-14,-57);c.lineTo(14,-57);c.lineTo(18,-18);c.quadraticCurveTo(27,-10,28,-23);c.lineTo(27,-68);c.quadraticCurveTo(25,-91,7,-91);c.closePath();c.fill();
+ const girl=name==='Karoma';
+ const fur=girl?'#fffdfb':'#e99a45';
+ const shade=girl?'#f1e8e7':'#c87932';
+ const pink='#f3a1c5', ink='#51404a';
+ // soft shadow
+ c.fillStyle='#59445b22';c.beginPath();c.ellipse(0,1,25,5,0,0,Math.PI*2);c.fill();
+ // curved tail behind the body
+ c.strokeStyle=fur;c.lineWidth=10;c.lineCap='round';c.beginPath();
+ if(girl){c.moveTo(13,-28);c.bezierCurveTo(35,-25,37,-48,27,-54);c.bezierCurveTo(20,-59,16,-51,21,-48);}
+ else{c.moveTo(13,-28);c.bezierCurveTo(35,-22,37,-47,28,-54);c.bezierCurveTo(23,-59,18,-54,22,-50);}
+ c.stroke();
+ c.strokeStyle=shade;c.lineWidth=2;c.beginPath();c.moveTo(28,-52);c.quadraticCurveTo(33,-48,30,-43);c.stroke();
+ // little upright body
+ c.fillStyle=fur;c.beginPath();c.moveTo(-12,-55);c.quadraticCurveTo(-18,-43,-14,-26);c.quadraticCurveTo(-13,-17,-9,-14);c.lineTo(9,-14);c.quadraticCurveTo(15,-19,15,-29);c.quadraticCurveTo(18,-47,11,-55);c.closePath();c.fill();
+ // belly patch
+ c.fillStyle=girl?'#fff5f4':'#f8c98f';c.beginPath();c.ellipse(0,-34,8,13,0,0,Math.PI*2);c.fill();
+ // arms / paws
+ c.strokeStyle=fur;c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(-11,-49);c.quadraticCurveTo(-22,-40,-19,-29);c.moveTo(11,-49);c.quadraticCurveTo(22,-40,19,-29);c.stroke();
+ c.fillStyle=girl?'#fffdfb':'#f1ad61';c.beginPath();c.arc(-19,-27,5,0,Math.PI*2);c.arc(19,-27,5,0,Math.PI*2);c.fill();
+ // legs and rounded paws
+ c.strokeStyle=fur;c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(-7,-19);c.lineTo(-8,-7);c.moveTo(7,-19);c.lineTo(8,-7);c.stroke();
+ c.fillStyle=girl?'#fffdfb':'#e99a45';c.beginPath();c.ellipse(-9,-5,8,5,0,0,Math.PI*2);c.ellipse(9,-5,8,5,0,0,Math.PI*2);c.fill();
+ // big round cat head
+ c.fillStyle=fur;c.beginPath();c.arc(0,-76,23,0,Math.PI*2);c.fill();
+ // triangular ears
+ c.beginPath();c.moveTo(-20,-88);c.lineTo(-24,-108);c.quadraticCurveTo(-13,-105,-8,-94);c.closePath();c.fill();
+ c.beginPath();c.moveTo(20,-88);c.lineTo(24,-108);c.quadraticCurveTo(13,-105,8,-94);c.closePath();c.fill();
+ c.fillStyle=girl?'#f8dce7':'#f4bd88';
+ c.beginPath();c.moveTo(-20,-94);c.lineTo(-22,-103);c.lineTo(-13,-96);c.closePath();c.fill();
+ c.beginPath();c.moveTo(20,-94);c.lineTo(22,-103);c.lineTo(13,-96);c.closePath();c.fill();
+ // orange tabby stripes
+ if(!girl){
+  c.strokeStyle='#c87932';c.lineWidth=3;c.lineCap='round';c.beginPath();
+  c.moveTo(-8,-95);c.lineTo(-5,-89);c.moveTo(0,-98);c.lineTo(0,-91);c.moveTo(8,-95);c.lineTo(5,-89);c.stroke();
  }
- // legs and shoes
+ // tiny pink bow for the white kitty
  if(girl){
-  c.fillStyle=skin;c.fillRect(-8,-19,5,12);c.fillRect(3,-19,5,12);
-  c.fillStyle='#fff4f8';c.beginPath();c.ellipse(-5,-6,8,4,0,0,Math.PI*2);c.ellipse(6,-6,8,4,0,0,Math.PI*2);c.fill();
- }else{
-  c.fillStyle='#397fbd';c.beginPath();c.moveTo(-13,-29);c.lineTo(0,-29);c.lineTo(0,-9);c.lineTo(-12,-9);c.closePath();c.fill();
-  c.beginPath();c.moveTo(1,-29);c.lineTo(13,-29);c.lineTo(12,-9);c.lineTo(1,-9);c.closePath();c.fill();
-  c.fillStyle=skin;c.fillRect(-10,-10,6,6);c.fillRect(4,-10,6,6);
-  c.fillStyle='#fff';c.beginPath();c.ellipse(-6,-3,9,4.5,0,0,Math.PI*2);c.ellipse(7,-3,9,4.5,0,0,Math.PI*2);c.fill();
-  c.strokeStyle='#dce7ee';c.lineWidth=1;c.beginPath();c.moveTo(-11,-3);c.lineTo(-4,-3);c.moveTo(3,-3);c.lineTo(10,-3);c.stroke();
+  c.fillStyle=pink;c.beginPath();c.moveTo(-12,-101);c.quadraticCurveTo(-25,-111,-24,-98);c.quadraticCurveTo(-20,-91,-12,-97);c.quadraticCurveTo(-4,-91,0,-99);c.quadraticCurveTo(0,-111,-12,-101);c.fill();
+  c.fillStyle='#ffeaf3';c.beginPath();c.arc(-12,-99,2.5,0,Math.PI*2);c.fill();
  }
- // arms
- c.strokeStyle=skin;c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(-12,-48);c.lineTo(-19,-31);c.moveTo(12,-48);c.lineTo(19,-31);c.stroke();
- // simple outfit
- if(girl){
-  c.fillStyle='#f5a6c8';c.beginPath();c.moveTo(-12,-55);c.quadraticCurveTo(0,-60,12,-55);c.lineTo(22,-19);c.quadraticCurveTo(0,-13,-22,-19);c.closePath();c.fill();
-  c.fillStyle='#ffe5f0';c.beginPath();c.moveTo(-10,-53);c.lineTo(0,-46);c.lineTo(10,-53);c.lineTo(0,-40);c.closePath();c.fill();
-  c.fillStyle='#fff0f6';c.fillRect(-15,-23,30,2.5);
- }else{
-  c.fillStyle='#fff';c.beginPath();c.moveTo(-14,-55);c.quadraticCurveTo(0,-60,14,-55);c.lineTo(16,-29);c.lineTo(-16,-29);c.closePath();c.fill();
-  c.fillStyle='#e8edf2';c.beginPath();c.moveTo(-6,-55);c.lineTo(0,-48);c.lineTo(6,-55);c.lineTo(2,-42);c.lineTo(-2,-42);c.closePath();c.fill();
- }
- // neck and ears
- c.fillStyle=skin;c.fillRect(-4,-65,8,11);
- c.beginPath();c.ellipse(-21,-77,5,7,0,0,Math.PI*2);c.ellipse(21,-77,5,7,0,0,Math.PI*2);c.fill();
- // big rounded face
- c.beginPath();c.ellipse(0,-78,22,25,0,0,Math.PI*2);c.fill();
- // simple soft hair cap + fringe
- c.fillStyle=hair;c.beginPath();c.moveTo(-22,-82);c.quadraticCurveTo(-25,-105,-6,-106);c.quadraticCurveTo(17,-111,23,-91);c.lineTo(19,-78);c.quadraticCurveTo(13,-84,9,-91);c.quadraticCurveTo(3,-81,-2,-88);c.quadraticCurveTo(-10,-79,-15,-87);c.lineTo(-20,-75);c.closePath();c.fill();
- if(girl){
-  c.fillStyle=hair;c.beginPath();c.moveTo(-19,-89);c.quadraticCurveTo(-5,-105,10,-98);c.quadraticCurveTo(19,-95,21,-85);c.quadraticCurveTo(4,-94,-13,-82);c.closePath();c.fill();
-  // tiny pink bow
-  c.fillStyle='#f29abd';c.beginPath();c.moveTo(-16,-101);c.quadraticCurveTo(-30,-113,-29,-98);c.quadraticCurveTo(-25,-90,-16,-96);c.quadraticCurveTo(-7,-90,-4,-99);c.quadraticCurveTo(-5,-113,-16,-101);c.fill();
-  c.fillStyle='#ffe6f0';c.beginPath();c.arc(-16,-99,2,0,Math.PI*2);c.fill();
- }else{
-  c.fillStyle=hair;c.beginPath();c.moveTo(-18,-91);c.quadraticCurveTo(-9,-109,5,-104);c.quadraticCurveTo(20,-103,21,-88);c.lineTo(12,-86);c.lineTo(6,-92);c.lineTo(-2,-85);c.lineTo(-10,-90);c.closePath();c.fill();
- }
- // tiny blush, closed happy eyes, little smile
- c.fillStyle='#f5a0ad';c.globalAlpha=.55;c.beginPath();c.ellipse(-13,-73,4.5,2.5,0,0,Math.PI*2);c.ellipse(13,-73,4.5,2.5,0,0,Math.PI*2);c.fill();c.globalAlpha=1;
- c.strokeStyle='#49343f';c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(-13,-80);c.quadraticCurveTo(-9,-75,-5,-80);c.moveTo(5,-80);c.quadraticCurveTo(9,-75,13,-80);c.stroke();
- c.strokeStyle='#a75b70';c.lineWidth=1.7;c.beginPath();c.moveTo(-3,-64);c.quadraticCurveTo(0,-61,3,-64);c.stroke();
+ // muzzle, tiny nose, closed happy eyes
+ c.fillStyle=girl?'#fff4f2':'#f8cfae';c.beginPath();c.ellipse(0,-68,10,7,0,0,Math.PI*2);c.fill();
+ c.strokeStyle=ink;c.lineWidth=2;c.lineCap='round';c.beginPath();
+ c.moveTo(-14,-79);c.quadraticCurveTo(-10,-74,-6,-79);
+ c.moveTo(6,-79);c.quadraticCurveTo(10,-74,14,-79);c.stroke();
+ c.fillStyle='#d9829b';c.beginPath();c.moveTo(-2,-70);c.lineTo(2,-70);c.lineTo(0,-67);c.closePath();c.fill();
+ c.strokeStyle=ink;c.lineWidth=1.3;c.beginPath();c.moveTo(0,-67);c.lineTo(0,-64);c.moveTo(0,-64);c.quadraticCurveTo(-4,-61,-6,-64);c.moveTo(0,-64);c.quadraticCurveTo(4,-61,6,-64);c.stroke();
+ // whiskers
+ c.strokeStyle=girl?'#cfc5c6':'#a66c43';c.lineWidth=1;c.beginPath();
+ c.moveTo(-8,-68);c.lineTo(-19,-71);c.moveTo(-8,-65);c.lineTo(-19,-64);
+ c.moveTo(8,-68);c.lineTo(19,-71);c.moveTo(8,-65);c.lineTo(19,-64);c.stroke();
+ // soft cheek blush
+ c.fillStyle='#f4a0b5';c.globalAlpha=.55;c.beginPath();c.ellipse(-14,-69,4,2.5,0,0,Math.PI*2);c.ellipse(14,-69,4,2.5,0,0,Math.PI*2);c.fill();c.globalAlpha=1;
  c.restore();
 }
 function preview(){drawMascot(ctx,'Karoma',45,62,1);drawMascot(ctx,'Abdo',85,62,1)}
